@@ -11,7 +11,7 @@ use Illuminate\Http\Request;
  */
 class EventDetailsResource extends EventResource
 {
-    public function __construct(Event $event, private ?PurchaseLimit $purchaseLimit)
+    public function __construct(Event $event, private ?PurchaseLimit $purchaseLimit, private ?bool $isFavorite)
     {
         parent::__construct($event);
     }
@@ -31,6 +31,11 @@ class EventDetailsResource extends EventResource
                 'max' => $this->purchaseLimit->max,
                 'used' => $this->purchaseLimit->used,
             ],
+            /**
+             * Whether the signed-in attendee keeps this event in favorites; `null` for guests and
+             * for other roles.
+             */
+            'isFavorite' => $this->isFavorite,
         ];
     }
 }

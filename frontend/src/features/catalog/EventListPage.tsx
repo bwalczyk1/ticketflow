@@ -1,16 +1,13 @@
 import { useQuery } from '@tanstack/react-query'
-import { Link, useSearchParams } from 'react-router-dom'
-import { Badge } from '@/components/ui/badge'
-import { Card, CardContent, CardFooter, CardHeader } from '@/components/ui/card'
+import { useSearchParams } from 'react-router-dom'
 import { PAGE_TITLE } from '@/lib/styles'
-import type { CatalogEvent } from '../../api/types'
 import { ErrorBanner } from '../../components/ErrorBanner'
 import { EmptyList, Pagination } from '../../components/Pagination'
 import { LoadingPage, RefreshingArea } from '../../components/StatusPages'
-import { formatDateTime } from '../../lib/dates'
-import { formatPrice, plnToGrosze } from '../../lib/money'
+import { plnToGrosze } from '../../lib/money'
 import { usePageParam } from '../../lib/urlParams'
 import { eventsKey, fetchEvents, type CatalogFilters } from './catalogApi'
+import { EventCard } from './EventCard'
 import { EventFilters } from './EventFilters'
 
 /** Translates the URL (dates and PLN as typed) into what the API expects. */
@@ -29,38 +26,6 @@ function toApiFilters(params: URLSearchParams): CatalogFilters {
     sort: params.get('sort') ?? undefined,
     page: Number(params.get('page')) || undefined,
   }
-}
-
-function EventCard({ event }: { event: CatalogEvent }) {
-  const prices = (event.ticketTypes ?? []).map((ticketType) => ticketType.price)
-
-  return (
-    <li>
-      <Card className="h-full gap-3 py-5">
-        <CardHeader className="gap-3 px-5">
-          <Badge variant="secondary">{event.category}</Badge>
-          <h2 className="font-semibold leading-snug break-words">
-            <Link className="hover:underline underline-offset-4" to={`/events/${event.id}`}>
-              {event.title}
-            </Link>
-          </h2>
-        </CardHeader>
-
-        <CardContent className="grid gap-1 px-5 text-sm text-muted-foreground">
-          <p>{formatDateTime(event.startsAt, event.timezone)}</p>
-          <p>
-            {event.venue}, {event.city}
-          </p>
-        </CardContent>
-
-        {prices.length > 0 && (
-          <CardFooter className="mt-auto px-5 text-sm font-semibold">
-            od {formatPrice(Math.min(...prices))}
-          </CardFooter>
-        )}
-      </Card>
-    </li>
-  )
 }
 
 export function EventListPage() {

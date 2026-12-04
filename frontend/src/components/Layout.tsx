@@ -27,6 +27,7 @@ const NAV_ITEMS: NavItem[] = [
   { to: '/orders', label: 'Moje zamówienia', roles: ['ATTENDEE'] },
   { to: '/tickets', label: 'Moje bilety', roles: ['ATTENDEE'] },
   { to: '/waitlist', label: 'Lista oczekujących', roles: ['ATTENDEE'] },
+  { to: '/favorites', label: 'Obserwowane', roles: ['ATTENDEE'] },
   { to: '/organizer', label: 'Moje wydarzenia', roles: ['ORGANIZER'] },
   { to: '/organizer/check-in', label: 'Check-in', roles: ['ORGANIZER'] },
   { to: '/admin', label: 'Admin', roles: ['ADMIN'] },

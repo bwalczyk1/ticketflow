@@ -7,6 +7,7 @@ import { LoginPage } from './features/auth/LoginPage'
 import { RegisterPage } from './features/auth/RegisterPage'
 import { EventDetailsPage } from './features/catalog/EventDetailsPage'
 import { EventListPage } from './features/catalog/EventListPage'
+import { FavoritesPage } from './features/catalog/FavoritesPage'
 import { CheckInPage } from './features/checkin/CheckInPage'
 import { OrderPage } from './features/checkout/OrderPage'
 import { OrdersPage } from './features/checkout/OrdersPage'
@@ -38,6 +39,7 @@ export const router = createBrowserRouter([
           { path: 'orders/:id', element: <OrderPage /> },
           { path: 'tickets', element: <MyTicketsPage /> },
           { path: 'waitlist', element: <WaitlistPage /> },
+          { path: 'favorites', element: <FavoritesPage /> },
         ],
       },
       {
